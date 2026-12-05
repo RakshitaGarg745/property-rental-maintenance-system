@@ -1,0 +1,33 @@
+
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+const app = express();
+
+app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173"
+}));
+
+app.use(express.json());
+
+// Health check
+app.get("/api/health", (req, res) => {
+    res.json({
+        success: true,
+        message: "Property Rental Management API is running"
+    });
+});
+
+// Authentication routes
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/units", require("./routes/unitRoutes"));
+
+const PORT = process.env.PORT || 5001;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+
+
+

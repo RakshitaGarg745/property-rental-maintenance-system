@@ -74,7 +74,7 @@ function Login() {
   className="busy-logo"
 />
           <div>
-            <h1>BUSY INFOTECH</h1>
+            <h1>AN INDIAMART COMPANY</h1>
             <p>PROPERTY MANAGEMENT SOLUTIONS</p>
           </div>
         </div>

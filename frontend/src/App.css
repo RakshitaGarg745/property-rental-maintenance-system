@@ -1941,3 +1941,32 @@ select option {
   font-size: 14px;
   font-weight: 500;
 }
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.busy-logo {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-brand h1 {
+  color: #1e3a70;
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.login-brand p {
+  color: #626b7a;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 5px 0 0;
+}

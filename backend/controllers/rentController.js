@@ -1,14 +1,13 @@
 
 const pool = require("../config/db");
 
-// Bulk record rent payments
+// 1. Bulk record rent payments
 exports.bulkRecordRent = async (req, res) => {
   const client = await pool.connect();
 
   try {
     const { month, payments } = req.body;
 
-    // Month must be in YYYY-MM format
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month || "")) {
       return res.status(400).json({
         success: false,
@@ -126,7 +125,7 @@ exports.bulkRecordRent = async (req, res) => {
 };
 
 
-// Export rent roll as CSV
+// 2. Export rent roll as CSV
 exports.exportRentRoll = async (req, res) => {
   try {
     const { month } = req.query;
@@ -215,6 +214,111 @@ exports.exportRentRoll = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Server error while exporting rent roll"
+    });
+  }
+};
+
+
+// 3. Get overdue rent alerts
+exports.getRentAlerts = async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        u.id AS unit_id,
+        u.unit_number,
+        u.address,
+        u.tenant_name,
+        u.monthly_rent,
+        COALESCE(p.amount_paid, 0) AS amount_paid,
+        u.monthly_rent - COALESCE(p.amount_paid, 0) AS amount_due
+      FROM units u
+      LEFT JOIN (
+        SELECT unit_id, SUM(amount) AS amount_paid
+        FROM rent_payments
+        WHERE rent_month = DATE_TRUNC('month', CURRENT_DATE)::date
+        GROUP BY unit_id
+      ) p ON u.id = p.unit_id
+      WHERE u.is_archived = false
+        AND CURRENT_DATE > DATE_TRUNC('month', CURRENT_DATE)::date + 5
+        AND COALESCE(p.amount_paid, 0) < u.monthly_rent
+        AND NOT EXISTS (
+          SELECT 1
+          FROM rent_alert_dismissals d
+          WHERE d.unit_id = u.id
+            AND d.rent_month = DATE_TRUNC('month', CURRENT_DATE)::date
+        )
+      ORDER BY u.unit_number
+    `);
+
+    res.json({
+      success: true,
+      count: result.rows.length,
+      alerts: result.rows
+    });
+
+  } catch (error) {
+    console.error("Rent alerts error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch rent alerts"
+    });
+  }
+};
+
+
+// 4. Dismiss a rent alert
+exports.dismissRentAlert = async (req, res) => {
+  try {
+    const { unitId } = req.params;
+
+    if (!Number.isInteger(Number(unitId)) || Number(unitId) <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid unit ID"
+      });
+    }
+
+    const unit = await pool.query(
+      "SELECT id FROM units WHERE id = $1",
+      [unitId]
+    );
+
+    if (unit.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Unit not found"
+      });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO rent_alert_dismissals
+       (unit_id, rent_month, dismissed_by)
+       VALUES (
+         $1,
+         DATE_TRUNC('month', CURRENT_DATE)::date,
+         $2
+       )
+       ON CONFLICT (unit_id, rent_month)
+       DO UPDATE SET
+         dismissed_by = EXCLUDED.dismissed_by,
+         dismissed_at = CURRENT_TIMESTAMP
+       RETURNING *`,
+      [unitId, req.user.id]
+    );
+
+    res.json({
+      success: true,
+      message: "Rent alert dismissed",
+      dismissal: result.rows[0]
+    });
+
+  } catch (error) {
+    console.error("Dismiss alert error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to dismiss rent alert"
     });
   }
 };

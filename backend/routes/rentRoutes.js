@@ -3,9 +3,11 @@ const express = require("express");
 const router = express.Router();
 
 const {
-  bulkRecordRent,
-  exportRentRoll
-} = require("../controllers/rentController");
+    bulkRecordRent,
+    exportRentRoll,
+    getRentAlerts,
+    dismissRentAlert
+  } = require("../controllers/rentController");
 
 const {
   authenticateToken,
@@ -17,5 +19,10 @@ router.use(authenticateToken, authorizeRoles("manager"));
 
 router.post("/bulk", bulkRecordRent);
 router.get("/export", exportRentRoll);
+
+router.get("/alerts", getRentAlerts);
+
+router.post("/alerts/:unitId/dismiss", dismissRentAlert);
+
 
 module.exports = router;

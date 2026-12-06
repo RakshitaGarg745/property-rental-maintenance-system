@@ -173,3 +173,25 @@ exports.getAssignedContractors = async (req, res) => {
     });
   }
 };
+
+exports.getAllContractors = async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT id, name, email
+         FROM users
+         WHERE role = 'contractor'
+         ORDER BY name`
+      );
+  
+      res.json({
+        success: true,
+        contractors: result.rows
+      });
+    } catch (error) {
+      console.error("Get contractors error:", error);
+      res.status(500).json({
+        message: "Could not fetch contractors."
+      });
+    }
+  };
+  

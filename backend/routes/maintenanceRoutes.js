@@ -14,13 +14,18 @@ const {
 const {
   assignContractor,
   removeContractor,
-  getAssignedContractors
+  getAssignedContractors,
+  getAllContractors
 } = require("../controllers/assignmentController");
-
 const {
   authenticateToken,
   authorizeRoles
 } = require("../middleware/authMiddleware");
+
+const {
+  getRequestHistory,
+  addRequestNote
+} = require("../controllers/historyController");
 
 // All maintenance routes require login
 router.use(authenticateToken);
@@ -33,6 +38,11 @@ router.get("/", getRequests);
 
 // View requests for a particular unit
 router.get("/unit/:unitId", getRequestsByUnit);
+router.get(
+  "/contractors",
+  authorizeRoles("manager"),
+  getAllContractors
+);
 
 // Edit description and priority
 router.put("/:id", updateRequest);
@@ -42,6 +52,11 @@ router.patch("/:id/status", updateRequestStatus);
 module.exports = router;
 
 router.get("/search", searchRequests);
+
+router.get("/:id/history", getRequestHistory);
+router.post("/:id/notes", addRequestNote);
+
+
 
 
 // Update maintenance request status

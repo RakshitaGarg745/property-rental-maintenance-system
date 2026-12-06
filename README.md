@@ -35,11 +35,7 @@ assigned to them, and cannot create units, assign other contractors, or see rent
 difference must be enforced on the server, not just hidden in the interface.
 
 2. **Units.** Property managers create units with a unit number, an address, a monthly rent amount,
-and the current tenant's name, and can edit them later. Rent is due on the first of each month, with
-a short grace period before an unpaid month counts as overdue. Property managers also record rent
-payments against a unit, each with an amount and the month it covers. Units can be archived and
-restored; archiving removes a unit from the default portfolio view without destroying its history or
-its maintenance requests.
+and the current tenant's name, and can edit them later. Rent is due on the first of each month, with a short grace period before an unpaid month counts as overdue. Property managers also record rent payments against a unit, each with an amount and the month it covers. Units can be archived and restored; archiving removes a unit from the default portfolio view without destroying its history or its maintenance requests.
 
 3. **Maintenance requests.** Every maintenance request belongs to exactly one unit and carries a
 description and a priority, plus which contractors are currently assigned to it. Requests can be

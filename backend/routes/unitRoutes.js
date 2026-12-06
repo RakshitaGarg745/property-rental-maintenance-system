@@ -16,14 +16,17 @@ const {
     authorizeRoles
 } = require("../middleware/authMiddleware");
 
-// All unit routes require manager authentication
-router.use(authenticateToken, authorizeRoles("manager"));
+// All routes require login
+router.use(authenticateToken);
 
-router.get("/", getUnits);
-router.get("/:id", getUnitById);
-router.post("/", createUnit);
-router.put("/:id", updateUnit);
-router.patch("/:id/archive", archiveUnit);
-router.patch("/:id/restore", restoreUnit);
+// Managers and contractors can view units
+router.get("/", authorizeRoles("manager", "contractor"), getUnits);
+router.get("/:id", authorizeRoles("manager", "contractor"), getUnitById);
+
+// Only managers can modify units
+router.post("/", authorizeRoles("manager"), createUnit);
+router.put("/:id", authorizeRoles("manager"), updateUnit);
+router.patch("/:id/archive", authorizeRoles("manager"), archiveUnit);
+router.patch("/:id/restore", authorizeRoles("manager"), restoreUnit);
 
 module.exports = router;

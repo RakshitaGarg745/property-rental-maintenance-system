@@ -8,6 +8,8 @@ function Maintenance() {
 
   const [requests, setRequests] = useState([]);
   const [contractors, setContractors] = useState([]);
+  const [units, setUnits] = useState([]);
+  const [unitSearch, setUnitSearch] = useState("");
 
   const [assignments, setAssignments] = useState({});
   const [showAssignments, setShowAssignments] = useState({});
@@ -51,6 +53,23 @@ function Maintenance() {
         });
     }
   }, [role]);
+
+  // Load active units for both managers and contractors
+// Load active units for managers and contractors
+useEffect(() => {
+    const fetchUnits = async () => {
+      try {
+        const res = await api.get("/units?archived=false");
+        setUnits(res.data.units || []);
+      } catch (err) {
+        setError(
+          err.response?.data?.message || "Could not load units."
+        );
+      }
+    };
+  
+    fetchUnits();
+  }, []);
 
   // Load requests with server-side search and filters
   const fetchRequests = async () => {
@@ -361,7 +380,19 @@ const fetchAssignments = async (requestId) => {
       );
     }
   };
-
+  const filteredUnits = units.filter((unit) => {
+    const searchText = unitSearch.toLowerCase();
+  
+    return (
+      String(unit.unit_number || unit.unit_name || unit.name || "")
+        .toLowerCase().includes(searchText) ||
+      String(unit.address || "")
+        .toLowerCase().includes(searchText) ||
+      String(unit.tenant_name || unit.tenant || "")
+        .toLowerCase().includes(searchText)
+    );
+  });
+  
   return (
     <div className="maintenance-page">
 
@@ -395,18 +426,41 @@ const fetchAssignments = async (requestId) => {
         <h2>Create Maintenance Request</h2>
 
         <form onSubmit={handleCreate}>
-          <label>Unit ID</label>
+        <label>Search Unit</label>
 
-          <input
-            type="number"
-            min="1"
-            placeholder="For example, 1"
-            value={form.unit_id}
-            onChange={(e) =>
-              setForm({ ...form, unit_id: e.target.value })
-            }
-            required
-          />
+<input
+  type="text"
+  placeholder="Search by unit number, address or tenant"
+  value={unitSearch}
+  onChange={(e) => setUnitSearch(e.target.value)}
+/>
+
+<label>Search Unit</label>
+
+<input
+  type="text"
+  placeholder="Search by unit number, address or tenant"
+  value={unitSearch}
+  onChange={(e) => setUnitSearch(e.target.value)}
+/>
+
+<label>Select Unit</label>
+
+<select
+  value={form.unit_id}
+  onChange={(e) =>
+    setForm({ ...form, unit_id: e.target.value })
+  }
+  required
+>
+  <option value="">Select a unit</option>
+
+  {filteredUnits.map((unit) => (
+    <option key={unit.id} value={unit.id}>
+      {unit.unit_number} - {unit.address} - {unit.tenant_name}
+    </option>
+  ))}
+</select>
 
           <label>Describe the problem</label>
 

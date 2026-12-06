@@ -176,44 +176,7 @@ function Login() {
 }
 
 
-  return (
-    <div className="login-page">
-      <div className="login-card">
-        <div className="brand-icon">🏢</div>
-        <h1>Property Manager</h1>
-        <p className="subtitle">Property Rental & Maintenance System</p>
-
-        <form onSubmit={handleLogin}>
-          <label>Email address</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <label>Password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          {error && <p className="error">{error}</p>}
-          <button type="submit">Sign in</button>
-        </form>
-
-        <p className="login-footer">
-          Secure access for managers and contractors
-        </p>
-      </div>
-    </div>
-  );
-}
-
+  
 function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -502,14 +465,6 @@ function App() {
   }
 />
 
-<Route
-  path="/units"
-  element={
-    <ProtectedRoute>
-      <Units />
-    </ProtectedRoute>
-  }
-/>
 </Routes>
     </BrowserRouter>
   );

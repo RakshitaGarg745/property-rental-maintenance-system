@@ -10,6 +10,7 @@ function Maintenance() {
   const [contractors, setContractors] = useState([]);
   const [units, setUnits] = useState([]);
   const [unitSearch, setUnitSearch] = useState("");
+  const [showUnitSuggestions, setShowUnitSuggestions] = useState(false);
 
   const [assignments, setAssignments] = useState({});
   const [showAssignments, setShowAssignments] = useState({});
@@ -54,9 +55,8 @@ function Maintenance() {
     }
   }, [role]);
 
-  // Load active units for both managers and contractors
-// Load active units for managers and contractors
-useEffect(() => {
+  // Load active units for managers and contractors
+  useEffect(() => {
     const fetchUnits = async () => {
       try {
         const res = await api.get("/units?archived=false");
@@ -67,7 +67,7 @@ useEffect(() => {
         );
       }
     };
-  
+
     fetchUnits();
   }, []);
 
@@ -103,6 +103,11 @@ useEffect(() => {
     setMessage("");
     setError("");
 
+    if (!form.unit_id) {
+      setError("Please select a unit from the suggestions.");
+      return;
+    }
+
     try {
       await api.post("/maintenance", {
         ...form,
@@ -116,6 +121,9 @@ useEffect(() => {
         description: "",
         priority: "medium"
       });
+
+      setUnitSearch("");
+      setShowUnitSuggestions(false);
 
       await fetchRequests();
     } catch (err) {
@@ -236,30 +244,30 @@ useEffect(() => {
   };
 
   // Load assigned contractors
-  // Load assigned contractors
-const fetchAssignments = async (requestId) => {
+  const fetchAssignments = async (requestId) => {
     try {
       const res = await api.get(
         `/maintenance/${requestId}/assignments`
       );
-  
+
       setAssignments((prev) => ({
         ...prev,
         [requestId]: res.data.contractors || []
       }));
-  
+
       return true;
     } catch (error) {
       console.error("Fetch assignments error:", error);
-  
+
       setError(
         error.response?.data?.message ||
         "Could not fetch assigned contractors"
       );
-  
+
       return false;
     }
   };
+
   // Show or hide assigned contractors
   const toggleAssignments = async (requestId) => {
     if (showAssignments[requestId]) {
@@ -364,7 +372,6 @@ const fetchAssignments = async (requestId) => {
         [requestId]: ""
       }));
 
-      // Refresh and open timeline so the new note is visible
       const success = await fetchHistory(requestId);
 
       if (success) {
@@ -380,19 +387,19 @@ const fetchAssignments = async (requestId) => {
       );
     }
   };
+
+  // Search units by number, address or tenant
   const filteredUnits = units.filter((unit) => {
     const searchText = unitSearch.toLowerCase();
-  
+
     return (
-      String(unit.unit_number || unit.unit_name || unit.name || "")
-        .toLowerCase().includes(searchText) ||
-      String(unit.address || "")
-        .toLowerCase().includes(searchText) ||
-      String(unit.tenant_name || unit.tenant || "")
-        .toLowerCase().includes(searchText)
+      String(unit.unit_number || "").toLowerCase().includes(searchText) ||
+      String(unit.address || "").toLowerCase().includes(searchText) ||
+      String(unit.tenant_name || "").toLowerCase().includes(searchText)
     );
   });
-  
+
+
   return (
     <div className="maintenance-page">
 
@@ -426,41 +433,76 @@ const fetchAssignments = async (requestId) => {
         <h2>Create Maintenance Request</h2>
 
         <form onSubmit={handleCreate}>
-        <label>Search Unit</label>
 
-<input
-  type="text"
-  placeholder="Search by unit number, address or tenant"
-  value={unitSearch}
-  onChange={(e) => setUnitSearch(e.target.value)}
-/>
+          {/* Searchable unit selection */}
+          <label>Search and Select Unit</label>
 
-<label>Search Unit</label>
+          <div className="unit-search-container">
+            <input
+              type="text"
+              placeholder="Search unit number, address or tenant name..."
+              value={unitSearch}
+              onFocus={() => setShowUnitSuggestions(true)}
+              onChange={(e) => {
+                setUnitSearch(e.target.value);
 
-<input
-  type="text"
-  placeholder="Search by unit number, address or tenant"
-  value={unitSearch}
-  onChange={(e) => setUnitSearch(e.target.value)}
-/>
+                setForm({
+                  ...form,
+                  unit_id: ""
+                });
 
-<label>Select Unit</label>
+                setShowUnitSuggestions(true);
+              }}
+              autoComplete="off"
+              required
+            />
 
-<select
-  value={form.unit_id}
-  onChange={(e) =>
-    setForm({ ...form, unit_id: e.target.value })
-  }
-  required
->
-  <option value="">Select a unit</option>
+            {showUnitSuggestions && (
+              <div className="unit-suggestions">
 
-  {filteredUnits.map((unit) => (
-    <option key={unit.id} value={unit.id}>
-      {unit.unit_number} - {unit.address} - {unit.tenant_name}
-    </option>
-  ))}
-</select>
+                {filteredUnits.length > 0 ? (
+                  filteredUnits.map((unit) => (
+                    <button
+                      type="button"
+                      className="unit-suggestion"
+                      key={unit.id}
+                      onClick={() => {
+                        setForm({
+                          ...form,
+                          unit_id: String(unit.id)
+                        });
+
+                        setUnitSearch(
+                          `${unit.unit_number} - ${unit.address} - ${unit.tenant_name}`
+                        );
+
+                        setShowUnitSuggestions(false);
+                      }}
+                    >
+                      <strong>{unit.unit_number}</strong>
+
+                      <span>{unit.address}</span>
+
+                      <small>
+                        Tenant: {unit.tenant_name}
+                      </small>
+                    </button>
+                  ))
+                ) : (
+                  <p className="no-unit-results">
+                    No matching units found.
+                  </p>
+                )}
+
+              </div>
+            )}
+          </div>
+
+          {form.unit_id && (
+            <p className="selected-unit">
+              Unit selected successfully!
+            </p>
+          )}
 
           <label>Describe the problem</label>
 
@@ -468,7 +510,10 @@ const fetchAssignments = async (requestId) => {
             placeholder="Describe the maintenance issue"
             value={form.description}
             onChange={(e) =>
-              setForm({ ...form, description: e.target.value })
+              setForm({
+                ...form,
+                description: e.target.value
+              })
             }
             required
           />
@@ -478,7 +523,10 @@ const fetchAssignments = async (requestId) => {
           <select
             value={form.priority}
             onChange={(e) =>
-              setForm({ ...form, priority: e.target.value })
+              setForm({
+                ...form,
+                priority: e.target.value
+              })
             }
           >
             <option value="low">Low</option>
@@ -486,12 +534,16 @@ const fetchAssignments = async (requestId) => {
             <option value="high">High</option>
           </select>
 
-          <button type="submit">Create Request</button>
+          <button type="submit">
+            Create Request
+          </button>
+
         </form>
       </div>
 
       {/* Search and filters */}
       <div className="maintenance-filters">
+
         <input
           placeholder="Search maintenance descriptions..."
           value={search}
@@ -518,22 +570,26 @@ const fetchAssignments = async (requestId) => {
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
+
       </div>
 
       {/* Request list */}
       <div className="maintenance-list">
+
         <h2>Maintenance Requests</h2>
 
         {requests.length === 0 ? (
           <p>No maintenance requests found.</p>
         ) : (
           requests.map((request) => (
+
             <div className="maintenance-card" key={request.id}>
 
               <h3>Request #{request.id}</h3>
 
               <p>
-                <strong>Description:</strong> {request.description}
+                <strong>Description:</strong>{" "}
+                {request.description}
               </p>
 
               <p>
@@ -579,6 +635,7 @@ const fetchAssignments = async (requestId) => {
               {/* Manager-only contractor assignment */}
               {role === "manager" && (
                 <div className="assignment-section">
+
                   <h4>Contractor Assignment</h4>
 
                   <select
@@ -604,7 +661,9 @@ const fetchAssignments = async (requestId) => {
 
                   <button
                     type="button"
-                    onClick={() => toggleAssignments(request.id)}
+                    onClick={() =>
+                      toggleAssignments(request.id)
+                    }
                   >
                     {showAssignments[request.id]
                       ? "Hide Assigned Contractors"
@@ -612,37 +671,40 @@ const fetchAssignments = async (requestId) => {
                   </button>
 
                   {showAssignments[request.id] && (
-  <div className="assigned-list">
-    <h4>Assigned Contractors</h4>
+                    <div className="assigned-list">
 
-    {(assignments[request.id] || []).length === 0 ? (
-      <p>No contractors assigned yet.</p>
-    ) : (
-      assignments[request.id].map((contractor) => (
-        <div
-          className="assigned-contractor"
-          key={contractor.id}
-        >
-          <span>
-            {contractor.name} ({contractor.email})
-          </span>
+                      <h4>Assigned Contractors</h4>
 
-          <button
-            type="button"
-            onClick={() =>
-              removeContractor(
-                request.id,
-                contractor.id
-              )
-            }
-          >
-            Remove
-          </button>
-        </div>
-      ))
-    )}
-  </div>
-)}
+                      {(assignments[request.id] || []).length === 0 ? (
+                        <p>No contractors assigned yet.</p>
+                      ) : (
+                        assignments[request.id].map((contractor) => (
+                          <div
+                            className="assigned-contractor"
+                            key={contractor.id}
+                          >
+                            <span>
+                              {contractor.name} ({contractor.email})
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                removeContractor(
+                                  request.id,
+                                  contractor.id
+                                )
+                              }
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))
+                      )}
+
+                    </div>
+                  )}
+
                 </div>
               )}
 
@@ -661,6 +723,7 @@ const fetchAssignments = async (requestId) => {
                 </button>
 
                 <div className="note-section">
+
                   <textarea
                     placeholder="Write a note about this maintenance request..."
                     value={notes[request.id] || ""}
@@ -678,20 +741,24 @@ const fetchAssignments = async (requestId) => {
                   >
                     Add Note
                   </button>
+
                 </div>
 
                 {showHistory[request.id] && (
                   <div className="history-list">
+
                     <h4>Request Timeline</h4>
 
                     {(history[request.id] || []).length === 0 ? (
                       <p>No history available yet.</p>
                     ) : (
                       history[request.id].map((event) => (
+
                         <div
                           key={event.id}
                           className="history-item"
                         >
+
                           <p>
                             <strong>Event:</strong>{" "}
                             {event.event_type}
@@ -734,20 +801,27 @@ const fetchAssignments = async (requestId) => {
                                 ).toLocaleString()
                               : ""}
                           </small>
+
                         </div>
+
                       ))
                     )}
+
                   </div>
                 )}
 
               </div>
 
             </div>
+
           ))
         )}
+
       </div>
+
     </div>
   );
 }
 
 export default Maintenance;
+

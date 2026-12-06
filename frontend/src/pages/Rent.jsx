@@ -18,6 +18,7 @@ function Rent() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showUnitOptions, setShowUnitOptions] = useState(false);
 
   // Load units and rent alerts
   useEffect(() => {
@@ -44,7 +45,7 @@ function Rent() {
   // Search units by unit number, tenant or address
   const filteredUnits = units.filter((unit) => {
     const search = unitSearch.toLowerCase();
-
+  
     return (
       String(unit.unit_number || "").toLowerCase().includes(search) ||
       String(unit.tenant_name || "").toLowerCase().includes(search) ||
@@ -232,43 +233,52 @@ function Rent() {
         </div>
 
         <div className="rent-entry-grid">
-          <div className="rent-unit-search">
-            <label>Search Unit</label>
-            <input
-              type="text"
-              placeholder="Search unit, tenant or address..."
-              value={unitSearch}
-              onChange={(e) => {
-                setUnitSearch(e.target.value);
-                setSelectedUnit(null);
-              }}
-            />
+         
+<div className="rent-unit-search">
+  <label>Search Unit</label>
 
-            {unitSearch && !selectedUnit && (
-              <div className="rent-unit-suggestions">
-                {filteredUnits.length > 0 ? (
-                  filteredUnits.map((unit) => (
-                    <button
-                      type="button"
-                      key={unit.id}
-                      onClick={() => {
-                        setSelectedUnit(unit);
-                        setUnitSearch(
-                          `${unit.unit_number} — ${unit.tenant_name || "No tenant"}`
-                        );
-                      }}
-                    >
-                      <strong>{unit.unit_number}</strong>
-                      <span>{unit.tenant_name || "No tenant"}</span>
-                      <small>{unit.address}</small>
-                    </button>
-                  ))
-                ) : (
-                  <p>No matching units found.</p>
-                )}
-              </div>
-            )}
-          </div>
+  <input
+    type="text"
+    placeholder="Search or select a unit..."
+    value={unitSearch}
+    onFocus={() => setShowUnitOptions(true)}
+    onChange={(e) => {
+      setUnitSearch(e.target.value);
+      setSelectedUnit(null);
+      setShowUnitOptions(true);
+    }}
+  />
+
+  {showUnitOptions && !selectedUnit && (
+    <div className="rent-unit-suggestions">
+      {filteredUnits.length > 0 ? (
+        filteredUnits.map((unit) => (
+          <button
+            type="button"
+            key={unit.id}
+            onClick={() => {
+              setSelectedUnit(unit);
+              setUnitSearch(
+                `${unit.unit_number} — ${unit.tenant_name || "No tenant"}`
+              );
+              setShowUnitOptions(false);
+            }}
+          >
+            <strong>{unit.unit_number}</strong>
+            <span>{unit.tenant_name || "No tenant"}</span>
+            <small>{unit.address}</small>
+            <small>
+              Monthly Rent: ₹
+              {Number(unit.monthly_rent || 0).toLocaleString("en-IN")}
+            </small>
+          </button>
+        ))
+      ) : (
+        <p>No matching units found.</p>
+      )}
+    </div>
+  )}
+</div>
 
           <div>
             <label>Amount Received (₹)</label>

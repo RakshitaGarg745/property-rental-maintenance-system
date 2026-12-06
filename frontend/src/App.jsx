@@ -18,31 +18,163 @@ import "./App.css";
 import Maintenance from "./pages/Maintenance";
 import Rent from "./pages/Rent";
 
+
 function Login() {
+  const [selectedRole, setSelectedRole] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
 
     try {
-      const response = await api.post("/auth/login", { email, password });
+      setLoading(true);
+
+      const response = await api.post("/auth/login", {
+        email,
+        password
+      });
+
       const data = response.data;
+
+      if (data.user.role !== selectedRole) {
+        setError(
+          `This account is not registered as a ${selectedRole}. Please select the correct login option.`
+        );
+        return;
+      }
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.user.role);
       localStorage.setItem("user", JSON.stringify(data.user));
 
       window.location.href =
-  data.user.role === "manager"
-    ? "/dashboard"
-    : "/contractor-dashboard";
+        selectedRole === "manager"
+          ? "/dashboard"
+          : "/contractor-dashboard";
+
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(err.response?.data?.message || "Invalid email or password.");
+    } finally {
+      setLoading(false);
     }
   };
+
+  return (
+    <div className="login-page">
+      <div className="login-card">
+
+        <div className="brand-icon">🏢</div>
+        <h1>Property Manager</h1>
+        <p className="subtitle">
+          Property Rental & Maintenance System
+        </p>
+
+        {!selectedRole ? (
+          <>
+            <h2 className="login-choice-title">
+              Welcome Back
+            </h2>
+            <p className="login-choice-subtitle">
+              Select your account type to continue
+            </p>
+
+            <div className="login-role-options">
+
+              <button
+                className="login-role-card"
+                onClick={() => setSelectedRole("manager")}
+              >
+                <span className="role-icon">👨‍💼</span>
+                <strong>Manager Login</strong>
+                <small>
+                  Manage properties, tenants, rent and contractors
+                </small>
+                <span className="role-arrow">Continue →</span>
+              </button>
+
+              <button
+                className="login-role-card"
+                onClick={() => setSelectedRole("contractor")}
+              >
+                <span className="role-icon">🛠️</span>
+                <strong>Contractor Login</strong>
+                <small>
+                  View assigned maintenance requests and update work
+                </small>
+                <span className="role-arrow">Continue →</span>
+              </button>
+
+            </div>
+          </>
+        ) : (
+          <>
+            <button
+              className="login-back"
+              onClick={() => {
+                setSelectedRole("");
+                setEmail("");
+                setPassword("");
+                setError("");
+              }}
+            >
+              ← Change account type
+            </button>
+
+            <h2 className="login-choice-title">
+              {selectedRole === "manager"
+                ? "Manager Login"
+                : "Contractor Login"}
+            </h2>
+
+            <p className="login-choice-subtitle">
+              Sign in to your {selectedRole} account
+            </p>
+
+            <form onSubmit={handleLogin}>
+              <label>Email address</label>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+
+              <label>Password</label>
+              <input
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+
+              {error && <p className="error">{error}</p>}
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Signing in..." : "Sign in"}
+              </button>
+            </form>
+          </>
+        )}
+
+        <p className="login-footer">
+          Secure access for managers and contractors
+        </p>
+
+        <p className="login-company">
+          BUSY INFOTECH
+        </p>
+
+      </div>
+    </div>
+  );
+}
+
 
   return (
     <div className="login-page">

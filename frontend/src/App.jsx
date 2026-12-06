@@ -68,7 +68,11 @@ function Login() {
       <div className="login-card">
 
         <div className="busy-brand">
-          <div className="busy-brand-mark">B</div>
+        <img
+  src="/busy-logo.png"
+  alt="BUSY Infotech"
+  className="busy-logo"
+/>
           <div>
             <h1>BUSY INFOTECH</h1>
             <p>PROPERTY MANAGEMENT SOLUTIONS</p>
@@ -313,17 +317,30 @@ function Dashboard() {
         </div>
 
         <div className="chart-card full-chart">
-          <h3>Requests Resolved — Last 8 Weeks</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={weeklyData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" />
-              <YAxis allowDecimals={false} />
-              <Tooltip />
-              <Bar dataKey="resolved" fill="#e59b37" radius={[5, 5, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+  <h3>Requests Resolved — Last 8 Weeks</h3>
+
+  {weeklyData.length === 0 ||
+  weeklyData.every(item => item.resolved === 0) ? (
+    <div className="chart-empty">
+      <p>No resolved maintenance requests recorded yet.</p>
+      <span>Resolved requests will appear here as work is completed.</span>
+    </div>
+  ) : (
+    <ResponsiveContainer width="100%" height={300}>
+      <BarChart data={weeklyData}>
+        <CartesianGrid strokeDasharray="3 3" />
+        <XAxis dataKey="week" />
+        <YAxis allowDecimals={false} />
+        <Tooltip />
+        <Bar
+          dataKey="resolved"
+          fill="#3156a3"
+          radius={[5, 5, 0, 0]}
+        />
+      </BarChart>
+    </ResponsiveContainer>
+  )}
+</div>
       </div>
     </div>
   );

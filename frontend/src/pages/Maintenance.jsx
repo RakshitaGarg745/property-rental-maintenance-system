@@ -777,6 +777,11 @@ function Maintenance() {
                               {event.new_status}
                             </p>
                           )}
+                          {error && (
+  <p className="inline-action-error">
+    {error}
+  </p>
+)}
 
                           {event.contractor_id && (
                             <p>

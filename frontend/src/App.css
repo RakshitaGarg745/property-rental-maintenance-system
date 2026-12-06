@@ -1216,3 +1216,410 @@ body {
   }
 }
 
+
+/* =========================================
+   BUSY INFOTECH - CORPORATE DESIGN SYSTEM
+========================================= */
+
+:root {
+  --busy-primary: #193779;
+  --busy-blue: #2852a4;
+  --busy-light: #edf2fa;
+  --busy-text: #202b3c;
+  --busy-muted: #5d6878;
+  --busy-border: #dce2eb;
+  --busy-white: #ffffff;
+  --busy-background: #f4f6fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--busy-background);
+  color: var(--busy-text);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, strong, label {
+  color: var(--busy-text);
+}
+
+p, small, label {
+  line-height: 1.6;
+}
+
+p {
+  color: var(--busy-muted);
+}
+
+/* BRANDING */
+
+.busy-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 0 auto 20px;
+}
+
+.busy-brand-mark {
+  width: 58px;
+  height: 58px;
+  background: var(--busy-primary);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.busy-brand h1 {
+  margin: 0;
+  color: var(--busy-primary);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.busy-brand p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: #59677d;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  background: linear-gradient(135deg, #eaf0fa, #f7f8fc);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 590px;
+  background: white;
+  padding: 45px;
+  border: 1px solid var(--busy-border);
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(25, 55, 121, 0.09);
+  text-align: center;
+}
+
+.login-card > h1 {
+  color: var(--busy-primary);
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.login-card .subtitle {
+  color: #59677d;
+  font-size: 15px;
+}
+
+.login-card label {
+  display: block;
+  text-align: left;
+  margin: 18px 0 8px;
+  font-weight: 650;
+  color: #26364c;
+}
+
+.login-card input {
+  width: 100%;
+  min-height: 49px;
+  background: #fff;
+  color: #202b3c;
+  border: 1px solid #cbd4e1;
+  border-radius: 8px;
+  padding: 13px 15px;
+  font-size: 15px;
+}
+
+.login-card input::placeholder {
+  color: #788496;
+  opacity: 1;
+}
+
+.login-card input:focus {
+  outline: 3px solid #dce7fb;
+  border-color: var(--busy-blue);
+}
+
+.login-card form button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--busy-primary);
+  color: white;
+  font-weight: 650;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.login-card form button:hover {
+  background: #102b62;
+}
+
+.login-footer {
+  margin-top: 28px;
+  color: #59677d;
+  font-size: 13px;
+}
+
+/* ROLE SELECTION */
+
+.login-role-card {
+  background: #f8faff;
+  border: 1px solid #d6dfed;
+  color: var(--busy-text);
+}
+
+.login-role-card strong {
+  color: var(--busy-primary);
+}
+
+.login-role-card small {
+  color: #586579;
+}
+
+.login-choice-title {
+  color: var(--busy-primary);
+}
+
+.login-choice-subtitle {
+  color: #59677d;
+}
+
+/* DASHBOARD */
+
+.dashboard,
+.units-page,
+.maintenance-page,
+.rent-page {
+  color: var(--busy-text);
+  background: var(--busy-background);
+}
+
+.dashboard-header,
+.units-header,
+.maintenance-header,
+.rent-header {
+  background: white;
+  border: 1px solid var(--busy-border);
+  border-radius: 12px;
+  padding: 22px 25px;
+  box-shadow: 0 3px 12px rgba(20, 40, 80, 0.04);
+}
+
+.dashboard-header h1,
+.units-header h1,
+.maintenance-header h1,
+.rent-header h1 {
+  color: var(--busy-primary);
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.dashboard-header p,
+.units-header p,
+.maintenance-header p,
+.rent-header p {
+  color: #59677d;
+}
+
+/* DASHBOARD CARDS */
+
+.stat-card,
+.chart-card,
+.rent-card,
+.maintenance-form-card,
+.maintenance-list,
+.unit-form-card,
+.units-table-card {
+  background: white;
+  border: 1px solid var(--busy-border);
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(20, 40, 80, 0.045);
+}
+
+.stat-card {
+  padding: 23px;
+}
+
+.stat-card p {
+  color: #59677d;
+  font-weight: 550;
+}
+
+.stat-card h2 {
+  color: var(--busy-primary);
+  font-size: 27px;
+}
+
+.chart-card {
+  padding: 23px;
+}
+
+.chart-card h3 {
+  color: var(--busy-primary);
+}
+
+/* BUTTONS */
+
+.dashboard button,
+.units-page button,
+.maintenance-page button,
+.rent-page button {
+  background: var(--busy-primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dashboard button:hover,
+.units-page button:hover,
+.maintenance-page button:hover,
+.rent-page button:hover {
+  background: #102b62;
+}
+
+.logout-button {
+  background: #8b2934 !important;
+}
+
+.logout-button:hover {
+  background: #6d1d27 !important;
+}
+
+/* FORMS */
+
+.dashboard input,
+.dashboard select,
+.units-page input,
+.units-page select,
+.maintenance-page input,
+.maintenance-page select,
+.maintenance-page textarea,
+.rent-page input,
+.rent-page select,
+.rent-page textarea {
+  background: white;
+  color: #202b3c;
+  border: 1px solid #cbd4e1;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #788496;
+  opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #dce7fb;
+  border-color: var(--busy-blue);
+}
+
+/* TABLES */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #edf2fa;
+  color: #243a60;
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e2e7ef;
+  color: #354155;
+}
+
+td {
+  color: #354155;
+}
+
+tr:hover td {
+  background: #f8faff;
+}
+
+/* MESSAGES */
+
+.success-message {
+  background: #eaf7ef;
+  color: #17643a !important;
+  padding: 12px 15px;
+  border-radius: 7px;
+  border: 1px solid #c6e8d2;
+}
+
+.error-message,
+.error {
+  background: #fff0f0;
+  color: #a1262e !important;
+  padding: 11px 14px;
+  border-radius: 7px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .busy-brand h1 {
+    font-size: 20px;
+  }
+
+  .dashboard-header,
+  .units-header,
+  .maintenance-header,
+  .rent-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .login-role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .rent-page,
+  .maintenance-page,
+  .units-page,
+  .dashboard {
+    padding: 15px;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}

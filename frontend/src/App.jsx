@@ -63,9 +63,108 @@ function Login() {
     }
   };
 
-  
+  return (
+    <div className="login-page">
+      <div className="login-card">
 
-  
+        <div className="busy-brand">
+          <div className="busy-brand-mark">B</div>
+          <div>
+            <h1>BUSY INFOTECH</h1>
+            <p>PROPERTY MANAGEMENT SOLUTIONS</p>
+          </div>
+        </div>
+
+        <p className="subtitle">
+          Property Rental & Maintenance System
+        </p>
+
+        {!selectedRole ? (
+          <>
+            <h2 className="login-choice-title">Welcome Back</h2>
+            <p className="login-choice-subtitle">
+              Select your account type to continue
+            </p>
+
+            <div className="login-role-options">
+              <button
+                className="login-role-card"
+                onClick={() => setSelectedRole("manager")}
+              >
+                <span className="role-icon">👨‍💼</span>
+                <strong>Manager Login</strong>
+                <small>Manage properties, tenants and rent</small>
+                <span className="role-arrow">Continue →</span>
+              </button>
+
+              <button
+                className="login-role-card"
+                onClick={() => setSelectedRole("contractor")}
+              >
+                <span className="role-icon">🛠️</span>
+                <strong>Contractor Login</strong>
+                <small>Manage assigned maintenance work</small>
+                <span className="role-arrow">Continue →</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <button
+              className="login-back"
+              onClick={() => {
+                setSelectedRole("");
+                setEmail("");
+                setPassword("");
+                setError("");
+              }}
+            >
+              ← Change account type
+            </button>
+
+            <h2 className="login-choice-title">
+              {selectedRole === "manager"
+                ? "Manager Login"
+                : "Contractor Login"}
+            </h2>
+
+            <form onSubmit={handleLogin}>
+              <label>Email address</label>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+
+              <label>Password</label>
+              <input
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+
+              {error && <p className="error">{error}</p>}
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Signing in..." : "Sign in"}
+              </button>
+            </form>
+          </>
+        )}
+
+        <p className="login-footer">
+          Secure access for managers and contractors
+        </p>
+
+      </div>
+    </div>
+  );
+}
+
 function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");

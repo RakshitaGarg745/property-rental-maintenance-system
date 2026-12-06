@@ -1084,3 +1084,46 @@ body {
     align-items: flex-start;
   }
 }
+
+
+.contractor-welcome {
+  background: linear-gradient(120deg, #193779, #3156b8);
+  color: white;
+  padding: 35px;
+  border-radius: 14px;
+  margin: 25px 0;
+}
+
+.contractor-welcome h2 {
+  font-size: 25px;
+  margin-top: 0;
+}
+
+.contractor-welcome p {
+  color: #e3eaff;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.contractor-welcome button,
+.contractor-cards button {
+  background: white;
+  color: #2446a8;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contractor-cards {
+  margin-top: 25px;
+}
+
+.contractor-cards .stat-card button {
+  margin-top: 12px;
+}
+
+.contractor-cards .stat-card h3 {
+  margin-bottom: 8px;
+}

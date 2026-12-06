@@ -36,7 +36,9 @@ function Login() {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       window.location.href =
-  data.user.role === "manager" ? "/dashboard" : "/maintenance";
+  data.user.role === "manager"
+    ? "/dashboard"
+    : "/contractor-dashboard";
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     }
@@ -244,6 +246,75 @@ function Dashboard() {
   );
 }
 
+function ContractorDashboard() {
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  return (
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <div>
+          <p className="rent-eyebrow">BUSY INFOTECH</p>
+          <h1>Contractor Dashboard</h1>
+          <p>Welcome back, {user.name || "Contractor"}!</p>
+        </div>
+
+        <button
+          className="logout-button"
+          onClick={() => {
+            localStorage.clear();
+            window.location.href = "/";
+          }}
+        >
+          Logout
+        </button>
+      </header>
+
+      <div className="contractor-welcome">
+        <h2>Your Work, All in One Place</h2>
+        <p>
+          View your assigned maintenance requests, update work status,
+          add notes and track completed tasks.
+        </p>
+
+        <button
+          onClick={() => window.location.href = "/maintenance"}
+        >
+          View Maintenance Requests →
+        </button>
+      </div>
+
+      <div className="stats-grid contractor-cards">
+        <div className="stat-card">
+          <div className="stat-icon">🔧</div>
+          <h3>My Maintenance</h3>
+          <p>View and manage your assigned requests.</p>
+          <button onClick={() => window.location.href = "/maintenance"}>
+            Open Requests
+          </button>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-icon">📝</div>
+          <h3>Work Updates</h3>
+          <p>Update request descriptions, priorities and progress.</p>
+          <button onClick={() => window.location.href = "/maintenance"}>
+            Update Work
+          </button>
+        </div>
+
+        <div className="stat-card">
+          <div className="stat-icon">📋</div>
+          <h3>Request History</h3>
+          <p>View notes and activity history for your requests.</p>
+          <button onClick={() => window.location.href = "/maintenance"}>
+            View History
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
   return token ? children : <Navigate to="/" />;
@@ -289,6 +360,16 @@ function App() {
     </ProtectedRoute>
   }
 />
+
+<Route
+  path="/contractor-dashboard"
+  element={
+    <ProtectedRoute>
+      <ContractorDashboard />
+    </ProtectedRoute>
+  }
+/>
+
 <Route
   path="/units"
   element={

@@ -2167,4 +2167,6 @@ select option {
   font-size: 11px;
   margin: 12px 0 0;
 }
-
+.login-page .subtitle {
+  font-weight: 700 !important;
+}

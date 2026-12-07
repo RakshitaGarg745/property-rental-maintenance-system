@@ -1990,14 +1990,9 @@ select option {
 }
 
 
-/* Rent Management - Searchable Unit Dropdown */
+/* FINAL FIX - Rent Unit Search Dropdown */
 
-.rent-unit-search {
-  position: relative;
-  width: 100%;
-}
-
-.rent-unit-suggestions {
+.rent-page .rent-unit-search .rent-unit-suggestions {
   position: absolute;
   top: calc(100% + 5px);
   left: 0;
@@ -2005,59 +2000,55 @@ select option {
   max-height: 260px;
   overflow-y: auto;
   background: #ffffff !important;
-  border: 1px solid #dce2eb;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(25, 40, 70, 0.12);
-  z-index: 1000;
-  padding: 6px;
+  border: 1px solid #dce2eb !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(25, 40, 70, 0.12) !important;
+  padding: 6px !important;
+  z-index: 9999;
 }
 
-.rent-unit-suggestions button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  width: 100%;
-  padding: 11px 14px !important;
-  margin: 0 0 4px 0;
+.rent-page .rent-unit-search .rent-unit-suggestions button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 0 4px 0 !important;
+  padding: 12px 14px !important;
   background: #ffffff !important;
+  background-image: none !important;
   color: #263248 !important;
+  opacity: 1 !important;
+  filter: none !important;
   border: none !important;
-  border-radius: 7px;
-  text-align: left;
-  cursor: pointer;
+  border-radius: 7px !important;
   box-shadow: none !important;
-  min-height: auto;
+  text-align: left !important;
 }
 
-.rent-unit-suggestions button:last-child {
-  margin-bottom: 0;
-}
-
-.rent-unit-suggestions button:hover {
+.rent-page .rent-unit-search .rent-unit-suggestions button:hover {
   background: #f0f4ff !important;
-}
-
-.rent-unit-suggestions button strong {
-  color: #1e3a70 !important;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.rent-unit-suggestions button span {
   color: #263248 !important;
-  font-size: 14px;
-  font-weight: 600;
 }
 
-.rent-unit-suggestions button small {
+.rent-page .rent-unit-search .rent-unit-suggestions button strong {
+  color: #1e3a70 !important;
+  font-size: 14px !important;
+}
+
+.rent-page .rent-unit-search .rent-unit-suggestions button span {
+  color: #263248 !important;
+  font-size: 14px !important;
+}
+
+.rent-page .rent-unit-search .rent-unit-suggestions button small {
   color: #64748b !important;
-  font-size: 12px;
+  font-size: 12px !important;
 }
 
-.rent-unit-suggestions > p {
-  padding: 12px;
-  color: #64748b;
-  font-size: 14px;
-  margin: 0;
+.rent-page .rent-unit-search .rent-unit-suggestions p {
+  color: #64748b !important;
+  padding: 12px !important;
 }

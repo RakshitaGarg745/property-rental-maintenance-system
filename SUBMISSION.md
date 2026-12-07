@@ -1,18 +1,26 @@
 # Property Rental & Maintenance Management System
 
-## Demo Login Credentials
+## 1. Project Overview
 
-The application supports two roles: Manager and Contractor.
+The Property Rental & Maintenance Management System is a web-based application designed to simplify property management, rent collection, and maintenance operations.
 
-### 1. Manager Login
+The application supports two main roles: Manager and Contractor, with role-based access and permissions.
+
+## 2. Demo Login Credentials
+
+The following demo accounts are available for project evaluation.
+
+### Manager Account
+
 - **Email:** manager@busy-demo.com
 - **Password:** Manager@12345
 - **Access:** Manage properties and units, assign contractors, record rent payments, view reports, and manage maintenance requests.
 
-### 2. Contractor Login
+### Contractor Account
+
 - **Email:** contractor@busy-demo.com
 - **Password:** Contractor@12345
-- **Access:** View and manage maintenance requests assigned to the contractor, update request details and status, and add work notes.
+- **Access:** View and manage assigned maintenance requests, update request details and status, and add work notes.
 
 ### Additional Contractor Accounts
 
@@ -24,67 +32,59 @@ The application supports two roles: Manager and Contractor.
 - Email: plumbing@busy-demo.com
 - Password: Plumbing@123
 
-These are demo accounts provided for project evaluation.
+These accounts are provided exclusively for project evaluation.
 
-## Links
+## 3. Project Links
 
 - **GitHub Repository:** https://github.com/RakshitaGarg745/property-rental-maintenance-system
 - **Live Application:** https://property-rental-maintenance-system-alpha.vercel.app/
 
-## Notes for the Reviewer
+## 4. Notes for the Reviewer
 
-- Please select the appropriate role (Manager or Contractor) on the login page.
+- Select the appropriate role (Manager or Contractor) on the login page.
 - Demo credentials are also displayed on the login page.
 - The application uses a hosted PostgreSQL database through Supabase.
-- The backend is deployed on Render and the frontend on Vercel.
-- If the backend is waking up after inactivity, the first request may take some additional time.
+- The frontend is deployed on Vercel and the backend on Render.
+- The backend may take some additional time to respond if it is waking up after inactivity.
 - Please test both Manager and Contractor accounts to understand the role-based access restrictions.
 
-## Demo Credentials
+## 5. Technology Stack
 
-| Role | Email | Password |
+| Layer | Technology Used | Purpose |
 |---|---|---|
-| Manager | manager@busy-demo.com | Manager@12345 |
-| Contractor | contractor@busy-demo.com | Contractor@12345 |
-| Electrical Contractor | electrical@busy-demo.com | Electrical@123 |
-| Plumbing Contractor | plumbing@busy-demo.com | Plumbing@123 |
+| Frontend | React.js, Vite, CSS | Building the user interface |
+| Backend | Node.js, Express.js | Developing REST APIs and handling application logic |
+| Database | PostgreSQL (Supabase) | Storing users, units, rent payments and maintenance records |
+| Authentication | JWT, bcrypt | Authentication and password hashing |
+| Charts | Recharts | Displaying dashboard statistics and maintenance analytics |
+| Frontend Hosting | Vercel | Deploying the frontend application |
+| Backend Hosting | Render | Deploying backend APIs |
+| Database Hosting | Supabase | Hosting the PostgreSQL database |
 
-## Technology Stack
+## 6. Goal Checklist
 
-| # | Goal | Status | Notes |
+The following table summarizes the implementation of the ten project requirements.
+
+| # | Goal | Status | Implementation Details |
 |---|---|---|---|
-| 1 | Manager and contractor roles | Done | Role-based access and server-side authorization |
-| 2 | Unit management and rent records | Done | Create, edit, archive and restore units; track monthly rent |
-| 3 | Maintenance request management | Done | Create and update maintenance requests linked to units |
-| 4 | Maintenance lifecycle | Done | Reported, Triaged, Scheduled and Resolved with validation |
-| 5 | Contractor assignments | Done | Many-to-many assignments; manager-only assignment control |
-| 6 | Search, filters, sorting and pagination | Done | Server-side filtering and pagination for maintenance requests |
-| 7 | Bulk rent processing and CSV export | Done | Record bulk payments and export rent records |
-| 8 | Dashboard and metrics | Done | Dashboard statistics, breakdowns and last 7 days resolved chart |
-| 9 | Activity timeline | Done | Track creation, status changes, assignments and notes |
-| 10 | Rent alerts | Done | Alerts after grace period and dismissal by unit and month |
-## Goal Checklist
+| 1 | Manager and Contractor Roles | Done | Role-based access with server-side authorization |
+| 2 | Unit Management and Rent Records | Done | Unit creation, editing, archiving, restoration and monthly rent tracking |
+| 3 | Maintenance Request Management | Done | Requests linked to units with description and priority updates |
+| 4 | Maintenance Lifecycle | Done | Reported, Triaged, Scheduled and Resolved, with validation before scheduling |
+| 5 | Contractor Assignments | Done | Many-to-many assignments; only managers can assign or unassign contractors |
+| 6 | Search, Filters, Sorting and Pagination | Done | Server-side search, filtering, sorting and pagination for maintenance requests |
+| 7 | Bulk Rent Processing and CSV Export | Done | Bulk payment recording, payment matching and rent roll CSV export |
+| 8 | Dashboard and Metrics | Done | Dashboard statistics, status breakdown, contractor breakdown and last 7 days resolved chart |
+| 9 | Activity Timeline | Done | Tracks request creation, status changes, contractor assignments and notes |
+| 10 | Rent Alerts | Done | Alerts for outstanding rent after the grace period, with dismissal by unit and month |
 
-| # | Goal | Status | Notes |
-|---|---|---|---|
-| 1 | Manager and contractor roles | Done | Role-based access with server-side authorization |
-| 2 | Unit management and rent records | Done | Unit creation, editing, archiving, restoring and monthly rent tracking |
-| 3 | Maintenance request management | Done | Requests belong to units and support description and priority updates |
-| 4 | Maintenance lifecycle | Done | Reported, Triaged, Scheduled and Resolved, with validation before scheduling |
-| 5 | Contractor assignments | Done | Many-to-many assignments; only managers can assign or unassign contractors |
-| 6 | Search, filters, sorting and pagination | Done | Server-side maintenance request listing and filtering |
-| 7 | Bulk rent processing and CSV export | Done | Bulk payment recording, payment matching results and rent roll export |
-| 8 | Dashboard and metrics | Done | Dashboard statistics, status breakdown, contractor breakdown and last 7 days resolved chart |
-| 9 | Activity timeline | Done | Tracks request creation, status changes, assignments and notes |
-| 10 | Rent alerts | Done | Alerts for outstanding rent after the grace period, with dismissal by unit and month |
-
-## How Much Time Did You Actually Spend?
+## 7. How Much Time Did You Actually Spend?
 
 Approximately **7 hours** across development, debugging, testing, deployment and documentation.
 
-## What Would You Do Next, With Another 12 Hours?
+## 8. What Would You Do Next, With Another 12 Hours?
 
-With another 5 hours, I would focus on:
+With another 12 hours, I would focus on improving the application's reliability, performance and user experience.
 
 1. Add more automated backend API and frontend tests.
 2. Improve form validation and error handling across the application.
@@ -92,8 +92,10 @@ With another 5 hours, I would focus on:
 4. Optimize database queries and API response times.
 5. Add more detailed reporting and rent payment summaries.
 
-## What Are You Least Happy With in This Codebase, and Why?
+## 9. What Are You Least Happy With in This Codebase, and Why?
 
-I am least satisfied with the limited automated test coverage and some areas of code organization. During development, I focused more on implementing the required functionality and making the application work end to end.
+I am least satisfied with the limited automated test coverage and some areas of code organization.
 
-With more time, I would refactor repeated frontend and backend logic, improve error handling, and add automated tests to make the application easier to maintain and more reliable.
+During development, my main focus was implementing the required functionality and making the application work end to end.
+
+With more time, I would refactor repeated frontend and backend logic, improve error handling, and add automated tests. This would make the application easier to maintain, more reliable and easier to extend in the future.

@@ -227,12 +227,12 @@ function Dashboard() {
     resolved: Number(item.total)
   }));
 
-  const statusData = data.maintenanceByStatus.map((item) => ({
+  const statusData = (data.maintenanceByStatus || []).map((item) => ({
     status: item.status,
     total: Number(item.total)
   }));
-
-  const contractorData = data.maintenanceByContractor.map((item) => ({
+  
+  const contractorData = (data.maintenanceByContractor || []).map((item) => ({
     contractor: item.contractor_name,
     total: Number(item.total)
   }));
@@ -316,7 +316,7 @@ function Dashboard() {
           )}
         </div>
 
-        <<div className="chart-card full-chart">
+        <div className="chart-card full-chart">
   <h3>Requests Resolved — Last 7 Days</h3>
 
   {dailyData.length === 0 ||

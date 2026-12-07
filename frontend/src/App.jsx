@@ -317,7 +317,7 @@ function Dashboard() {
         </div>
 
         <div className="chart-card full-chart">
-  <h3>Requests Resolved — Last 8 Weeks</h3>
+        <h3>Requests Resolved — Last 7 Days</h3>
 
   {weeklyData.length === 0 ||
   weeklyData.every(item => item.resolved === 0) ? (

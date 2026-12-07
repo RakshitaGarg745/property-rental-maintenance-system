@@ -62,21 +62,22 @@ const getDashboard = async (req, res) => {
     `);
 
     // 7. Requests resolved per week for the last 8 weeks
-    const weeklyResolved = await pool.query(`
-      SELECT weeks.week_start,
-             COUNT(m.id) AS total
-      FROM generate_series(
-        DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '7 weeks',
-        DATE_TRUNC('week', CURRENT_DATE),
-        INTERVAL '1 week'
-      ) AS weeks(week_start)
-      LEFT JOIN maintenance_requests m
-        ON m.status = 'Resolved'
-        AND m.updated_at >= weeks.week_start
-        AND m.updated_at < weeks.week_start + INTERVAL '1 week'
-      GROUP BY weeks.week_start
-      ORDER BY weeks.week_start
-    `);
+    // 7. Requests resolved per day for the last 7 days
+const dailyResolved = await pool.query(`
+    SELECT days.day,
+           COUNT(m.id) AS total
+    FROM generate_series(
+      CURRENT_DATE - INTERVAL '6 days',
+      CURRENT_DATE,
+      INTERVAL '1 day'
+    ) AS days(day)
+    LEFT JOIN maintenance_requests m
+      ON m.status = 'Resolved'
+      AND m.updated_at >= days.day
+      AND m.updated_at < days.day + INTERVAL '1 day'
+    GROUP BY days.day
+    ORDER BY days.day
+  `);
 
     res.json({
       success: true,
@@ -88,7 +89,7 @@ const getDashboard = async (req, res) => {
       },
       maintenanceByStatus: statusBreakdown.rows,
       maintenanceByContractor: contractorBreakdown.rows,
-      resolvedPerWeek: weeklyResolved.rows
+      resolvedPerDay: dailyResolved.rows
     });
 
   } catch (error) {

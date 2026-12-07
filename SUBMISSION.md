@@ -1,5 +1,39 @@
 # Submission
 
+## Demo Login Credentials
+
+The application supports two roles: Manager and Contractor.
+
+1. Manager Login
+
+Email: manager@busy-demo.com
+
+Password: Manager@12345
+
+Access: Manage properties, units, contractors, rent collection, reports, and all maintenance requests.
+
+2. Contractor Login
+
+Email: contractor@busy-demo.com
+
+Password: Contractor@12345
+
+Access: View and manage maintenance requests assigned to the contractor.
+
+Additional Contractor Accounts
+
+Electrical Contractor
+
+Email: electrical@busy-demo.com
+
+Password: Electrical@123
+
+Plumbing Contractor
+
+Email: plumbing@busy-demo.com
+
+Password: Plumbing@123
+
 Fill this in and commit it. This is the first file we open.
 
 ## Links

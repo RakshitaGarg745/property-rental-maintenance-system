@@ -1,4 +1,4 @@
-# Assignment 07 — Property Rental & Maintenance
+## Property Rental & Maintenance
 
 ## The scenario
 

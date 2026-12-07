@@ -422,7 +422,7 @@ function Maintenance() {
           type="button"
           onClick={() => {
             window.location.href =
-              role === "manager" ? "/dashboard" : "/";
+              role === "manager" ? "/dashboard" : "/contractor-dashboard";
           }}
         >
           Back to Dashboard

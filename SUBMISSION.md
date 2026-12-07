@@ -51,16 +51,18 @@ These are demo accounts provided for project evaluation.
 
 ## Technology Stack
 
-| Layer | Technology Used | Why |
-|---|---|---|
-| Frontend | React.js, Vite, CSS | To build a responsive and interactive user interface |
-| Backend | Node.js, Express.js | To implement REST APIs and business logic |
-| Database | PostgreSQL (Supabase) | To store users, units, rent payments, maintenance requests, assignments and activity history |
-| Authentication | JWT, bcrypt | To provide secure login and password hashing |
-| Charts | Recharts | To display dashboard metrics and maintenance statistics |
-| Hosting | Vercel (Frontend), Render (Backend) | To deploy and make the application publicly accessible |
-| Database Hosting | Supabase | To host the PostgreSQL database |
-
+| # | Goal | Status | Notes |
+|---|---|---|---|
+| 1 | Manager and contractor roles | Done | Role-based access and server-side authorization |
+| 2 | Unit management and rent records | Done | Create, edit, archive and restore units; track monthly rent |
+| 3 | Maintenance request management | Done | Create and update maintenance requests linked to units |
+| 4 | Maintenance lifecycle | Done | Reported, Triaged, Scheduled and Resolved with validation |
+| 5 | Contractor assignments | Done | Many-to-many assignments; manager-only assignment control |
+| 6 | Search, filters, sorting and pagination | Done | Server-side filtering and pagination for maintenance requests |
+| 7 | Bulk rent processing and CSV export | Done | Record bulk payments and export rent records |
+| 8 | Dashboard and metrics | Done | Dashboard statistics, breakdowns and last 7 days resolved chart |
+| 9 | Activity timeline | Done | Track creation, status changes, assignments and notes |
+| 10 | Rent alerts | Done | Alerts after grace period and dismissal by unit and month |
 ## Goal Checklist
 
 | # | Goal | Status | Notes |

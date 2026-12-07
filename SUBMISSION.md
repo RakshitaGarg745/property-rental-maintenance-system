@@ -82,9 +82,9 @@ The following table summarizes the implementation of the ten project requirement
 
 Approximately **7 hours** across development, debugging, testing, deployment and documentation.
 
-## 8. What Would You Do Next, With Another 12 Hours?
+## 8. What Would You Do Next, With Another 5 Hours?
 
-With another 12 hours, I would focus on improving the application's reliability, performance and user experience.
+With another 5 hours, I would focus on improving the application's reliability, performance and user experience.
 
 1. Add more automated backend API and frontend tests.
 2. Improve form validation and error handling across the application.

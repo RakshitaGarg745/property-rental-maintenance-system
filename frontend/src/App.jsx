@@ -157,6 +157,43 @@ function Login() {
                 {loading ? "Signing in..." : "Sign in"}
               </button>
             </form>
+
+
+<div className="demo-credentials">
+  <div className="demo-credentials-heading">
+    <span>🔑</span>
+    <h3>Demo Credentials</h3>
+  </div>
+
+  <p className="demo-subtitle">
+    For recruiter evaluation
+  </p>
+
+  <div className="demo-account">
+    <strong>Manager Account</strong>
+    <p>
+      Email: <span>manager@busy-demo.com</span>
+    </p>
+    <p>
+      Password: <span>Manager@12345</span>
+    </p>
+  </div>
+
+  <div className="demo-account">
+    <strong>Contractor Account</strong>
+    <p>
+      Email: <span>contractor@busy-demo.com</span>
+    </p>
+    <p>
+      Password: <span>Contractor@12345</span>
+    </p>
+  </div>
+
+  <p className="demo-note">
+    These accounts are provided for project evaluation.
+  </p>
+</div>
+
           </>
         )}
 

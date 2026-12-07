@@ -1970,3 +1970,21 @@ select option {
   font-weight: 600;
   margin: 5px 0 0;
 }
+
+select {
+  background-color: #ffffff !important;
+  color: #263248 !important;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  min-height: 42px;
+  width: 100%;
+  cursor: pointer;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #263248;
+  padding: 10px;
+}

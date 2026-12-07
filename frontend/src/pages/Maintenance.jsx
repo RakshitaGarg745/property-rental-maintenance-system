@@ -25,6 +25,15 @@ function Maintenance() {
 
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  useEffect(() => {
+    if (!error) return;
+  
+    const timer = setTimeout(() => {
+      setError("");
+    }, 4000);
+  
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const [form, setForm] = useState({
     unit_id: "",
@@ -424,9 +433,19 @@ function Maintenance() {
         <p className="success-message">{message}</p>
       )}
 
-      {error && (
-        <p className="error-message">{error}</p>
-      )}
+{error && (
+  <div className="maintenance-toast error-toast" role="alert">
+    <span className="toast-icon">⚠</span>
+    <span>{error}</span>
+    <button
+      type="button"
+      onClick={() => setError("")}
+      aria-label="Close notification"
+    >
+      ×
+    </button>
+  </div>
+)}
 
       {/* Create request */}
       <div className="maintenance-form-card">
@@ -777,11 +796,7 @@ function Maintenance() {
                               {event.new_status}
                             </p>
                           )}
-                          {error && (
-  <p className="inline-action-error">
-    {error}
-  </p>
-)}
+                          
 
                           {event.contractor_id && (
                             <p>

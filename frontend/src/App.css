@@ -2052,3 +2052,55 @@ select option {
   color: #64748b !important;
   padding: 12px !important;
 }
+
+
+.maintenance-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 15px 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 600;
+  animation: toastSlideIn 0.3s ease;
+}
+
+.error-toast {
+  background: #fff1f1;
+  color: #a52828;
+  border: 1px solid #f2caca;
+}
+
+.maintenance-toast .toast-icon {
+  font-size: 19px;
+}
+
+.maintenance-toast button {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 4px !important;
+  margin-left: auto;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+

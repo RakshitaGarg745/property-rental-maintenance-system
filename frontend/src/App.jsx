@@ -244,11 +244,7 @@ function Dashboard() {
           <h1>Dashboard</h1>
           <p>Welcome back, {user.name || "Manager"}!</p>
         </div>
-        <button
-  onClick={() => window.location.href = "/units"}
->
-  Manage Units
-</button>
+        
 <button onClick={() => window.location.href = "/maintenance"}>
   Maintenance
 </button>

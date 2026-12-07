@@ -190,11 +190,7 @@ function Dashboard() {
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-  const formatWeek = (date) =>
-    new Date(date).toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "short"
-    });
+  
 
   if (error) return <div className="dashboard"><p className="error">{error}</p></div>;
   if (!data) return <div className="dashboard"><h2>Loading dashboard...</h2></div>;
@@ -222,8 +218,12 @@ function Dashboard() {
     }
   ];
 
-  const weeklyData = data.resolvedPerWeek.map((item) => ({
-    week: formatWeek(item.week_start),
+  const dailyData = (data.resolvedPerDay || []).map((item) => ({
+    day: new Date(item.day).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC"
+    }),
     resolved: Number(item.total)
   }));
 
@@ -316,20 +316,20 @@ function Dashboard() {
           )}
         </div>
 
-        <div className="chart-card full-chart">
-        <h3>Requests Resolved — Last 7 Days</h3>
+        <<div className="chart-card full-chart">
+  <h3>Requests Resolved — Last 7 Days</h3>
 
-  {weeklyData.length === 0 ||
-  weeklyData.every(item => item.resolved === 0) ? (
+  {dailyData.length === 0 ||
+  dailyData.every((item) => item.resolved === 0) ? (
     <div className="chart-empty">
       <p>No resolved maintenance requests recorded yet.</p>
       <span>Resolved requests will appear here as work is completed.</span>
     </div>
   ) : (
     <ResponsiveContainer width="100%" height={300}>
-      <BarChart data={weeklyData}>
+      <BarChart data={dailyData}>
         <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="week" />
+        <XAxis dataKey="day" />
         <YAxis allowDecimals={false} />
         <Tooltip />
         <Bar
